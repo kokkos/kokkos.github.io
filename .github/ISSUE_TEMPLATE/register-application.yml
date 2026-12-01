@@ -152,7 +152,7 @@ body:
     attributes:
       label: Permission
       options:
-        - label: I am allowed to list this project, its name and its institution publicly (for restricted or institutional codes, this includes any required release review). No classified information is included.
+        - label: I am allowed to list this project, its name and its institution publicly (for restricted or institutional codes, this includes any required release review). No sensitive information is included.
           required: true
   - type: textarea
     id: notes
