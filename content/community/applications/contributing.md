@@ -43,7 +43,7 @@ At least one of `source`, `website` or `documentation` is required, unless `avai
 
 ## Private and restricted projects
 
-Closed-source codes are welcome. Set `availability: "Restricted"` to list one without public links; the table shows a lock icon next to the name, and visitors can filter on it. Before submitting, make sure you are allowed to list the project, its name and its institution publicly. Laboratory and company codes often need a release review first. Never include classified information; if you are unsure whether you may list a project, ask your institution first. If you prefer not to list a person, use a team or project address as the contact, or omit the contact fields.
+Closed-source codes are welcome. Set `availability: "Restricted"` to list one without public links; the table shows a lock icon next to the name, and visitors can filter on it. Before submitting, make sure you are allowed to list the project, its name and its institution publicly. Laboratory and company codes often need a release review first. Never include sensitive information; if you are unsure whether you may list a project, ask your institution first. If you prefer not to list a person, use a team or project address as the contact, or omit the contact fields.
 
 ## Areas and libraries
 
