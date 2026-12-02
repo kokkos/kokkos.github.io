@@ -6,8 +6,41 @@ aliases:
 description: |
   The developers who design, implement, and maintain the Kokkos Core
   programming model.
+icon: fas microchip
+label: Kokkos Core
 sharing: false
 metadata: none
+leads:
+- christian-trott
+- damien-lebrun-grandie
+participants:
+- adrien-taberner
+- andrew-reisner
+- bruno-turcksin
+- carl-pearson
+- cedric-chevalier
+- conrad-clevenger
+- daniel-arndt
+- donghun-lee
+- hariprasad-kannan
+- jakob-bludau
+- jan-ciesko
+- jean-francois-david
+- maarten-arnst
+- mikael-simberg
+- nathan-ellingwood
+- nevin-liber
+- nic-morales
+- nigel-tan
+- patrick-diehl
+- paul-gannay
+- prateek-chawla
+- rahulkumar-gayatri
+- romin-tomasetti
+- seyong-lee
+- thomas-padioleau
+- trevis-morvany
+- yuuichi-asahi
 content_blocks:
 - _bookshop_name: hero
   breadcrumb: true
@@ -26,11 +59,7 @@ supported backends, and plan releases.
 
 Members
 -------
-**Leads:**
-* Damien Lebrun-Grandie
-* Christian Trott
-
-**Participants and Contributors:**
+{{< roster >}}
 
 Connect
 -------

@@ -6,8 +6,21 @@ description: |
   maintenance of automated testing infrastructure across a wide range of HPC
   hardware and compilers.
 icon: fas code-branch
+label: Continuous Integration
 sharing: false
 metadata: none
+leads:
+- daniel-arndt
+- nathan-ellingwood
+participants:
+- bruno-turcksin
+- carl-pearson
+- conrad-clevenger
+- damien-lebrun-grandie
+- luc-berger-vergiat
+- paul-gannay
+- rahulkumar-gayatri
+- yuuichi-asahi
 content_blocks:
 - _bookshop_name: hero
   breadcrumb: true
@@ -26,19 +39,7 @@ stability and reliability of the Kokkos ecosystem.
 
 Members
 -------
-**Leads:**
-* Nathan Ellingwood
-* Daniel Arndt
-
-**Participants and Contributors:**
-* Luc Berger-Vergiat
-* Conrad Clevenger
-* Rahul Gayatri
-* Damien Lebrun-Grandié
-* Bruno Turcksin
-* Paul Gannay
-* Yuuichi Asahi
-* Carl Pearson
+{{< roster >}}
 
 Connect
 -------

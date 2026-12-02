@@ -51,6 +51,11 @@ jobs:
           changed=$(git diff --name-only --diff-filter=AM origin/${{ github.base_ref || 'main' }}...HEAD -- 'content/**/*.md')
           node scripts/validate-registry.cjs $changed
 
+      - name: Validate team members
+        run: |
+          changed=$(git diff --name-only --diff-filter=AM origin/${{ github.base_ref || 'main' }}...HEAD -- 'content/about/team/*.md')
+          node scripts/validate-team.cjs $changed
+
       # Same weekly-rotating Hugo cache as the deploy workflow (see hugo.yml for the rationale).
       - name: Compute the weekly cache epoch
         id: cache-epoch

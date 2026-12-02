@@ -1,0 +1,30 @@
+{{/*
+    Renders the leads and participants of a working group or developer team as a list of avatars and names linking to their team pages.
+    Reads the page's front matter: "leads" and "participants" are lists of team
+    member slugs (the file names in content/about/team/, without .md).
+
+    Usage: {{< roster >}}
+*/}}
+{{ $page := .Page }}
+{{ $leads := $page.Params.leads | default slice }}
+{{ $participants := $page.Params.participants | default slice }}
+{{ range slice (dict "title" "Leads" "slugs" $leads "lead" true) (dict "title" "Participants" "slugs" $participants "lead" false) }}
+    {{ $people := slice }}
+    {{ range .slugs }}
+        {{ $m := site.GetPage (printf "/about/team/%s" .) }}
+        {{ if $m }}{{ $people = $people | append $m }}{{ else }}{{ errorf "roster: no team member %q (listed in %s)" . $page.File.Path }}{{ end }}
+    {{ end }}
+    {{ if $people }}
+        <h3 class="h5 mt-4" id="{{ .title | urlize }}">{{ .title }}</h3>
+        <ul class="list-unstyled row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-2 mb-4">
+        {{ range sort $people "Title" }}
+            <li class="col">
+                <a href="{{ .RelPermalink }}" class="d-flex align-items-center gap-2 text-reset text-decoration-none">
+                    {{ partial "community/team-image.html" (dict "person" . "size" 40 "class" "rounded-circle") }}
+                    <span>{{ .Title }}</span>
+                </a>
+            </li>
+        {{ end }}
+        </ul>
+    {{ end }}
+{{ end }}

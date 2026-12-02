@@ -1,16 +1,19 @@
 ---
 layout: minimal
 title: Team
-description: Meet the core developers contributing to Kokkos Core and Kokkos Kernels.
+aliases:
+- /community/team/
+description: Meet the driving forces behind Kokkos.
 sharing: false
 metadata: none
 ---
 
-The Kokkos Team is dedicated to empowering computational scientists and
-engineers through the development of Kokkos, a performance portability
-framework for high-performance computing. Our multi-institutional team brings
-together expertise in HPC, C++, and linear algebra. Meet the core developers
-currently contributing to Kokkos Core and Kokkos Kernels below.
+Kokkos is built by a multi-institutional team of developers, researchers and
+users, bringing together expertise in HPC, C++, linear algebra and more. Search
+for a contributor, or filter by institution or by project to see who works on
+what. Each person's page also links to the
+[working groups](/development/working-groups/) and
+[developer teams](/development/developer-teams/) they take part in.
 
 &nbsp;
 
@@ -33,48 +36,9 @@ currently contributing to Kokkos Core and Kokkos Kernels below.
 
 &nbsp;
 
-**Kokkos Core:**
-- Damien Lebrun-Grandié, LANL, Project Lead
-- Christian Trott, SNL, Project Lead
-- Daniel Arndt, ORNL
-- Maarten Arnst, ULiège
-- Yuuichi Asahi, CEA
-- Jakob Bludau, ORNL
-- Prateek Chawla, FZJ
-- Cedric Chevalier, CEA
-- Jan Ciesko, SNL
-- Conrad Clevenger, SNL
-- Jean-François David, CEA
-- Patrick Diehl, LANL
-- Nathan Ellingwood, SNL
-- Paul Gannay, CEA
-- Rahulkumar Gayatri, NERSC
-- Hariprasad Kannan, CEA
-- DongHun Lee, SNL
-- Seyong Lee, ORNL
-- Nevin Liber, ANL
-- Nic Morales, SNL
-- Trévis Morvany, CEA
-- Thomas Padioleau, CEA
-- Carl Pearson, SNL
-- Andrew Reisner, LANL
-- Mikael Simberg, CSCS
-- Adrien Taberner, CEA
-- Nigel Tan, LANL
-- Romin Tomasetti, ULiège
-- Bruno Turcksin, ORNL
+Want to be listed, or to update your entry? See [how to add yourself](/about/team-contributing/).
 
-&nbsp;
-
-**Kokkos Kernels:**
-- Luc Berger-Vergiat, SNL, Project Lead
-- Yuuichi Asahi, CEA
-- Vinh Dang, SNL
-- Nathan Ellingwood, SNL
-- James Foucar, SNL
-- Brian Kelley, SNL
-- Carl Pearson, SNL
-- Ichitaro Yamazaki, SNL
+{{< team-directory >}}
 
 &nbsp;
 

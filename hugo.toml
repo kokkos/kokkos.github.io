@@ -25,6 +25,18 @@ unsafe = true
   [cascade.target]
     path = '/community/applications/**'
 
+# Team member pages (content/about/team/<slug>.md) share one presentation too, from
+# layouts/team/single.html.
+[[cascade]]
+  type = 'team'
+  [cascade.params]
+    sharing = false
+    metadata = 'none'
+    # The page is rendered by the layout, so an empty body is fine (silences Hinode's empty-page warning).
+    layout_content = true
+  [cascade.target]
+    path = '/about/team/**'
+
 [taxonomies]
 tag = 'tags'
 

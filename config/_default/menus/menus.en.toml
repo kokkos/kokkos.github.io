@@ -8,6 +8,11 @@
   parent = "About"
   weight = 20
 [[main]]
+  name = "Team"
+  pageRef = "/about/team/"
+  parent = "About"
+  weight = 21
+[[main]]
   name = "Overview"
   identifier = "about-overview"
   pageRef = "/about/overview/"
@@ -165,11 +170,6 @@
   pageRef = "/community/applications/"
   parent = "Community"
   weight = 57
-[[main]]
-  name = "Team"
-  pageRef = "/community/team/"
-  parent = "Community"
-  weight = 58
 [[main]]
   name = "Development"
   pageRef = "/development/"

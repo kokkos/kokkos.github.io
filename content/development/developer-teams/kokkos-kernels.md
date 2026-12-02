@@ -6,8 +6,20 @@ aliases:
 description: |
   The developers who design, implement, and maintain the Kokkos Kernels
   library.
+icon: fas calculator
+label: Kokkos Kernels
 sharing: false
 metadata: none
+leads:
+- luc-berger-vergiat
+participants:
+- brian-kelley
+- carl-pearson
+- ichitaro-yamazaki
+- james-foucar
+- nathan-ellingwood
+- vinh-dang
+- yuuichi-asahi
 ---
 
 Overview
@@ -16,6 +28,10 @@ The Kokkos Kernels developer team designs, implements, and maintains
 [Kokkos Kernels]({{% ref "projects/kokkos-kernels" %}}). Its members work on new
 features, algorithm improvements, bug fixes, platform support, and the
 interaction with vendor libraries.
+
+Members
+-------
+{{< roster >}}
 
 Connect
 -------
