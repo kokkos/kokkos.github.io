@@ -37,7 +37,7 @@ To update an existing entry, edit its file in the same directory.
 | `documentation` | one of | Documentation URL |
 | `noLinks` | no | `true` to opt out of providing any link without marking the project `Restricted`. Intended for entries whose links are not known yet |
 | `lastVerified` | no | Date you last checked the page, e.g. `2026-11-08`. Helps readers spot stale entries |
-| `libraries` | no | Values from the same file, e.g. `["kokkos-kernels", "petsc"]` |
+| `libraries` | no | Values from the same file, or the name of any other page in the registry (its file name without `.md`), e.g. `["kokkos-kernels", "petsc", "arborx"]` |
 
 At least one of `source`, `website` or `documentation` is required, unless `availability` is `Restricted` or `noLinks` is `true`.
 
@@ -47,7 +47,7 @@ Closed-source codes are welcome. Set `availability: "Restricted"` to list one wi
 
 ## Areas and libraries
 
-`area`, `libraries`, `status` and `availability` only accept the values listed in `data/registry.yaml`, so the registry's filters stay consistent. A check on pull requests rejects anything else. If none of the areas fits, add a new one to that file in the same pull request, or mention it in the form's notes field and a maintainer will add it.
+`area`, `libraries`, `status` and `availability` only accept the values listed in `data/registry.yaml`, so the registry's filters stay consistent. `libraries` also accepts any project that is itself registered, by its page name, such as `arborx`. A check on pull requests rejects anything else. If none of the areas fits, add a new one to that file in the same pull request, or mention it in the form's notes field and a maintainer will add it.
 
 ## Example
 
