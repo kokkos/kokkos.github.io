@@ -18,7 +18,7 @@ currently contributing to Kokkos Core and Kokkos Kernels below.
 {{< image src="img/CEA-logo-480x480.png"           class="community-team-image-xsmall">}}
 <span class="community-team-image-medium">{{< image src="img/LANL-logo.png" mode="true">}}</span>
 {{< image src="img/ORNL_Two-line_green-300x95.png" class="community-team-image-small">}}
-{{< image src="img/SNL-logo-640x256.png"           class="community-team-image-small">}}
+<span class="community-team-image-medium">{{< image src="img/SNL-logo.png" mode="true">}}</span>
 </span>
 
 <br>
