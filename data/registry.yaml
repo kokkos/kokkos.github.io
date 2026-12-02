@@ -40,7 +40,9 @@ areas:
   - Programming Models Research
 
 # Libraries a project builds on: Kokkos ecosystem subprojects and common
-# third-party libraries.
+# third-party libraries. Any project registered in this registry can be listed
+# too, by the name of its page (e.g. `arborx` for arborx.md), so it does not
+# need to be added here.
 libraries:
   - kokkos-comm
   - kokkos-fft
