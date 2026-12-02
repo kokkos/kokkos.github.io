@@ -1,0 +1,87 @@
+{{/*
+    Searchable directory of everyone on the team: one card per team member page
+    (content/about/team/*.md), with a search box and filters by institution and by
+    project (developer teams, working groups). A person's projects come from
+    the "leads" and "participants" lists on those pages; their "label" front matter names
+    them in the filter.
+
+    Usage: {{< team-directory >}}
+*/}}
+{{ $page := .Page }}
+{{ $people := where site.RegularPages "File.Dir" "about/team/" }}
+
+{{/* project label -> member slugs, from the developer team and working group pages */}}
+{{ $groups := newScratch }}
+{{ $options := slice }}
+{{ range slice (dict "title" "Subprojects" "path" "/development/developer-teams") (dict "title" "Working groups" "path" "/development/working-groups") }}
+    {{ $labels := slice }}
+    {{ range (site.GetPage .path).RegularPages.ByTitle }}
+        {{ $label := .Params.label | default .Title }}
+        {{ $labels = $labels | append $label }}
+        {{ range (.Params.leads | default slice) | append (.Params.participants | default slice) }}
+            {{ $groups.Add . (slice $label) }}
+        {{ end }}
+    {{ end }}
+    {{ $options = $options | append (dict "title" .title "labels" $labels) }}
+{{ end }}
+
+{{ $institutions := slice }}
+{{ range $people }}{{ with .Params.institution }}{{ $institutions = $institutions | append . }}{{ end }}{{ end }}
+{{ $institutions = $institutions | uniq | sort }}
+
+<div class="team-directory">
+    <div class="row g-2 mb-3">
+        <div class="col-12 col-md-6">
+            <input type="search" class="form-control team-search" placeholder="Search contributors…" aria-label="Search contributors">
+        </div>
+        <div class="col-6 col-md-3">
+            <select class="form-select team-institution" aria-label="Filter by institution">
+                <option value="">All institutions</option>
+                {{ range $institutions }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+            </select>
+        </div>
+        <div class="col-6 col-md-3">
+            <select class="form-select team-group" aria-label="Filter by project">
+                <option value="">All projects</option>
+                {{ range $options }}
+                    <optgroup label="{{ .title }}">{{ range .labels }}<option value="{{ . }}">{{ . }}</option>{{ end }}</optgroup>
+                {{ end }}
+            </select>
+        </div>
+    </div>
+    <p class="text-muted team-count" aria-live="polite">{{ len $people }} contributors</p>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-3 mb-4">
+        {{ range $people.ByTitle }}
+            {{ $slug := .File.TranslationBaseName }}
+            {{ $labels := $groups.Get $slug | default slice }}
+            {{ $search := printf "%s %s %s %s %s" .Title (.Params.institution | default "") (.Params.location | default "") (.Params.github | default "") (delimit $labels " ") }}
+            {{ $attrs := printf "data-institution=%q data-groups=%q data-search=%q" (.Params.institution | default "") (delimit $labels "|") ($search | lower) }}
+            {{ partial "community/team-card.html" (dict "page" $page "person" . "attrs" $attrs) }}
+        {{ end }}
+    </div>
+</div>
+<script>
+(function () {
+    var root = document.currentScript.previousElementSibling;
+    var cards = Array.prototype.slice.call(root.querySelectorAll('[data-search]'));
+    var search = root.querySelector('.team-search');
+    var inst = root.querySelector('.team-institution');
+    var group = root.querySelector('.team-group');
+    var count = root.querySelector('.team-count');
+    function apply() {
+        var q = search.value.trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+            var ok = (!q || c.dataset.search.indexOf(q) !== -1) &&
+                     (!inst.value || c.dataset.institution === inst.value) &&
+                     (!group.value || c.dataset.groups.split('|').indexOf(group.value) !== -1);
+            c.hidden = !ok;
+            if (ok) shown++;
+        });
+        count.textContent = shown + (shown === 1 ? ' contributor' : ' contributors');
+    }
+    search.addEventListener('input', apply);
+    inst.addEventListener('change', apply);
+    group.addEventListener('change', apply);
+})();
+</script>

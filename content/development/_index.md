@@ -1,6 +1,6 @@
 ---
 title: Development
-description: How the Kokkos Ecosystem is developed - working groups and developer meetings.
+description: How the Kokkos Ecosystem is developed - working groups and developer teams.
 content_blocks:
 - _bookshop_name: hero
   breadcrumb: true
@@ -12,7 +12,7 @@ content_blocks:
     title: Where Development Happens
     content:
       Kokkos development is organized around two complementary groups below -
-      subproject-focused developer meetings and cross-cutting working groups.
+      subproject-focused developer teams and cross-cutting working groups.
     align: start
   background:
     color: body-tertiary
@@ -21,12 +21,12 @@ content_blocks:
   class: bg-body
   align: center
   elements:
-    - title: Project Development Teams
+    - title: Developer Teams
       icon: fas users
       content:
-        Dedicated meetings where developers of individual Kokkos subprojects
+        Teams of developers of individual Kokkos subprojects, who meet to
         discuss ongoing developments, new feature designs, and bug fixes.
-      link: developer-meetings
+      link: developer-teams
     - title: Working Groups
       icon: fas people-group
       content:

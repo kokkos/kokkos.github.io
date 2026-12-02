@@ -1,12 +1,20 @@
 ---
 layout: minimal
-title: Kokkos Education and Training Working Group
+title: Education and Training Working Group
 description: |
   Develops comprehensive curricula, tutorials, and hands-on materials to lower
   the barrier to entry and help developers master the Kokkos ecosystem.
 icon: fas chalkboard-teacher
+label: Education and Training
 sharing: false
 metadata: none
+leads:
+- christian-trott
+participants:
+- luc-berger-vergiat
+- pariksheet-nanda
+- patrick-diehl
+- rahulkumar-gayatri
 content_blocks:
 - _bookshop_name: hero
   breadcrumb: true
@@ -27,14 +35,7 @@ features.
 
 Members
 -------
-**Leads:**
-* Christian Trott
-
-**Participants:**
-* Patrick Diehl
-* Luc Berger-Vergiat
-* Rahul Gayatri
-* Pariksheet Nanda
+{{< roster >}}
 
 Connect
 -------

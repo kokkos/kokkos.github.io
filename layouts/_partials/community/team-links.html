@@ -1,0 +1,12 @@
+{{/*
+    Row of contact icons (GitHub, Slack, ORCID, website, email) for a team member.
+    Usage: {{ partial "community/team-links.html" (dict "page" $page "person" $person) }}
+*/}}
+{{ $page := .page }}
+{{ $person := .person }}
+{{ $p := $person.Params }}
+{{ with $p.github }}<a href="https://github.com/{{ . }}" class="link-secondary" title="GitHub: {{ . }}">{{ partial "assets/icon.html" (dict "page" $page "icon" "fab fa-github") }}</a>{{ end }}
+{{ with $p.slack }}<a href="https://kokkosteam.slack.com/team/{{ . }}" class="link-secondary" title="Message {{ $person.Title }} on Slack">{{ partial "assets/icon.html" (dict "page" $page "icon" "fab fa-slack") }}</a>{{ end }}
+{{ with $p.orcid }}<a href="https://orcid.org/{{ . }}" class="link-secondary" title="ORCID: {{ . }}">{{ partial "assets/icon.html" (dict "page" $page "icon" "fab fa-orcid") }}</a>{{ end }}
+{{ with $p.website }}<a href="{{ . }}" class="link-secondary" title="Website">{{ partial "assets/icon.html" (dict "page" $page "icon" "fas fa-globe") }}</a>{{ end }}
+{{ with $p.email }}<a href="mailto:{{ . }}" class="link-secondary" title="Email">{{ partial "assets/icon.html" (dict "page" $page "icon" "fas fa-envelope") }}</a>{{ end }}

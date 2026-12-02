@@ -14,6 +14,7 @@
     "start": "hugo server -D",
     "build": "hugo --gc --minify",
     "validate-registry": "node scripts/validate-registry.cjs",
+    "validate-team": "node scripts/validate-team.cjs",
     "mod:update": "hugo mod get -u ./... && hugo mod get -u && npm run -s mod:tidy",
     "mod:tidy": "hugo mod tidy",
     "mod:clean": "hugo mod clean",

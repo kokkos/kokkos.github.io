@@ -1,0 +1,5 @@
+# Groups shown on the team page. A person belongs to one (`teams` in content/about/team/<slug>.md). Add a new
+# group here, then reference its id from the people it applies to.
+groups:
+  - id: leadership
+    title: Leadership

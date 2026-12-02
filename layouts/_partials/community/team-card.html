@@ -1,0 +1,22 @@
+{{/*
+    One team member card, linking to the member's page.
+    Usage: {{ partial "community/team-card.html" (dict "page" $page "person" $member "badge" "Lead" "attrs" "data-foo=\"bar\"") }}
+    "badge" and "attrs" (extra attributes on the wrapper) are optional.
+*/}}
+{{ $page := .page }}
+{{ $person := .person }}
+{{ with $person }}
+<div class="col"{{ with $.attrs }} {{ . | safeHTMLAttr }}{{ end }}>
+    <div class="card h-100 text-center">
+        <div class="card-body">
+            {{ partial "community/team-image.html" (dict "person" $person "size" 80) }}
+            <div class="fw-semibold card-title mb-1"><a href="{{ .RelPermalink }}" class="stretched-link text-reset text-decoration-none">{{ .Title }}</a>{{ with $.badge }} <span class="badge text-bg-primary">{{ . }}</span>{{ end }}</div>
+            {{ with .Params.institution }}<div class="text-muted small">{{ . }}</div>{{ end }}
+            {{ with .Params.location }}<div class="text-muted small">{{ partial "assets/icon.html" (dict "page" $page "icon" "fas fa-location-dot") }} {{ . }}</div>{{ end }}
+        </div>
+        <div class="card-footer d-flex flex-nowrap justify-content-center align-items-center gap-2 fs-5 position-relative" style="z-index:2; min-height:3rem">
+            {{ partial "community/team-links.html" (dict "page" $page "person" $person) }}
+        </div>
+    </div>
+</div>
+{{ end }}
