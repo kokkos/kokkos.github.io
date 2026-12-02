@@ -1,9 +1,11 @@
 ---
 layout: minimal
-title: Kokkos Core Developers Meeting
+title: Kokkos Core Developer Team
+aliases:
+- /development/developer-meetings/kokkos-core/
 description: |
-  A platform for developers to meet and discuss the design, implementation,
-  and maintenance of the Kokkos Core programming model.
+  The developers who design, implement, and maintain the Kokkos Core
+  programming model.
 sharing: false
 metadata: none
 content_blocks:
@@ -16,11 +18,11 @@ content_blocks:
 
 Overview
 --------
-The Kokkos Core developers meeting is intended to provide a platform for the
-developers of [Kokkos Core]({{% ref "projects/kokkos-core" %}}) to meet and
-discuss the needs of the library. The discussion typically focuses on new
-feature design, implementation reviews, performance and portability concerns
-across supported backends, and release planning.
+The Kokkos Core developer team designs, implements, and maintains
+[Kokkos Core]({{% ref "projects/kokkos-core" %}}), the programming model at the
+heart of the Kokkos Ecosystem. Its members work on new features, review each
+other's implementations, address performance and portability across the
+supported backends, and plan releases.
 
 Members
 -------
@@ -38,6 +40,10 @@ Connect
 
 Meetings
 --------
+The team meets to discuss new feature design, implementation reviews,
+performance and portability concerns across supported backends, and release
+planning.
+
 * Schedule: on Wednesday at 11am ET (Eastern Time) / 9am MT (Mountain Time) /
   5pm CET (Central European Time), chosen to fit the time zones where most
   participants are located. The meeting follows US daylight saving time, so

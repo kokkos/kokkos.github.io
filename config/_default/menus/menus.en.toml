@@ -180,8 +180,8 @@
   parent = "Development"
   weight = 60
 [[main]]
-  name = "Developer Meetings"
-  pageRef = "/development/developer-meetings/"
+  name = "Developer Teams"
+  pageRef = "/development/developer-teams/"
   parent = "Development"
   weight = 61
 [[main]]

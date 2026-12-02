@@ -1,21 +1,21 @@
 ---
 layout: minimal
-title: Kokkos Kernels Devs Meeting
+title: Kokkos Kernels Developer Team
+aliases:
+- /development/developer-meetings/kokkos-kernels/
 description: |
-  A platform for developers to meet and discuss the needs of the Kokkos
-  Kernels library.
+  The developers who design, implement, and maintain the Kokkos Kernels
+  library.
 sharing: false
 metadata: none
 ---
 
 Overview
 --------
-The Kokkos Kernels developers meeting is intended to provide a platform for
-the developers to meet and discuss the needs of the library. The discussion
-typically focuses on new feature development, algorithm improvements, bug
-fixes, platforms support, interaction and support for vendor libraries and
-community events organization. Occasionally, new research topics in linear
-algebra, linear solvers and adjacent topics are scheduled.
+The Kokkos Kernels developer team designs, implements, and maintains
+[Kokkos Kernels]({{% ref "projects/kokkos-kernels" %}}). Its members work on new
+features, algorithm improvements, bug fixes, platform support, and the
+interaction with vendor libraries.
 
 Connect
 -------
@@ -25,6 +25,11 @@ Connect
 
 Meetings
 --------
+The team meets to discuss new feature development, algorithm improvements, bug
+fixes, platform support, interaction and support for vendor libraries, and
+community events organization. Occasionally, new research topics in linear
+algebra, linear solvers and adjacent topics are scheduled.
+
 * Schedule: one meeting every two weeks on Thursdays at 10am Mountain Time.
 * Meeting link (Zoom): please request it on the slack channel.
 * Agenda: the agenda for upcoming meetings are available [here](https://github.com/kokkos/development/tree/main/meeting_notes/kokkos_kernels_devs/agenda).

@@ -1,6 +1,6 @@
 ---
 layout: minimal
-title: Kokkos Education and Training Working Group
+title: Education and Training Working Group
 description: |
   Develops comprehensive curricula, tutorials, and hands-on materials to lower
   the barrier to entry and help developers master the Kokkos ecosystem.
