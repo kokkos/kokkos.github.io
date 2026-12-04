@@ -1,0 +1,25 @@
+{{/*
+    Renders the list of all Kokkos tea-time talks, most recent first, auto-generated from the
+    pages in content/community/tea-time. Each entry shows the talk's image ("thumbnail", falling
+    back to the one set in the section's cascade), date, description and links.
+
+    Usage: {{< tea-time-list >}}
+*/}}
+{{ $talks := (site.GetPage "/community/tea-time").RegularPages }}
+{{ range ($talks.ByParam "eventDate").Reverse }}
+<div class="border-top py-4">
+<div class="row align-items-center">
+    <div class="col-md-9">
+        <div class="fs-5 fw-semibold"><a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+        <div class="text-body-secondary">{{ (time.AsTime .Params.eventDate).Format "Jan 2, 2006" }}</div>
+        <div>{{ .Description }}</div>
+        {{ partial "community/tea-time-links.html" (dict "page" $.Page "talk" .) }}
+    </div>
+    <div class="col-md-3 mt-3 mt-md-0">
+        <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+            {{ partial "assets/image.html" (dict "page" . "src" .Params.thumbnail "ratio" "4x3" "title" .Title "class" "rounded") }}
+        </a>
+    </div>
+</div>
+</div>
+{{ end }}
