@@ -11,6 +11,12 @@ content_blocks:
     width: 12
   background:
     backdrop: /assets/img/kokkos-ecosystem-hero.jpg
+  # Call for submissions button; remove together with data/announcement.yaml once the call has closed
+  links:
+  - title: Submit to KUG 2027
+    url: /community/events/2027-04-14-kokkos-user-group-meeting/
+    icon: fas bullhorn
+  link-type: button
   cover: true
   breadcrumb: false
 - _bookshop_name: articles
