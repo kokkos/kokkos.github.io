@@ -6,8 +6,8 @@ summary: "Performance measurement and runtime auto tuning tools"
 institution: ["University of Oregon"]
 source: "https://github.com/UO-OACISS/apex"
 status: "In production"
-contactName: "Kevin Huck"
-contactEmail: "khuck@cs.uoregon.edu"
+contactName: "Sameer Shende"
+contactEmail: "sameer@uoregon.edu"
 ---
 
 {{< application-details >}}
