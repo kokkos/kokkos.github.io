@@ -1,0 +1,82 @@
+{{/*
+    Override of Hinode's assets/page-alert.html (v3.54.7), the slot above the navbar. It keeps
+    Hinode's version alert and adds a site-wide announcement banner, configured in
+    data/announcement.yaml. When upgrading Hinode, diff this file against the upstream one and
+    carry the announcement block over.
+*/}}
+{{/* 
+    Copyright © 2022 - 2026 The Hinode Team / Mark Dumay. All rights reserved.
+    Use of this source code is governed by The MIT License (MIT) that can be found in the LICENSE file.
+    Visit gethinode.com/license for more details.
+*/}}
+
+{{/* Initialize arguments */}}
+{{ $args := partial "utilities/InitArgs.html" (dict "structure" "page-alert" "args" . "group" "partial") }}
+{{ if or $args.err $args.warnmsg }}
+    {{ partial (cond $args.err "utilities/LogErr.html" "utilities/LogWarn.html") (dict 
+        "partial" "assets/page-alert.html" 
+        "warnid"  "warn-invalid-arguments"
+        "msg"     "Invalid arguments"
+        "details" ($args.errmsg | append $args.warnmsg)
+        "file"    (or $args.page page).File
+    )}}
+{{ end }}
+
+{{/* Initialize local arguments */}}
+{{- $page := $args.page -}}
+{{- $version := partial "utilities/GetVersion.html" (dict "page" $page "base" true) -}}
+{{- $disable := eq (index $page.Params "sidebar-menu") false -}}
+{{- $vstate := partialCached "utilities/GetVersionedMenu.html" (dict "page" $page "version" $version) $page.Section $version $page.Kind $disable -}}
+
+{{- $pageAlertMsg := "" -}}
+{{- $pageAlertURL := "" -}}
+{{- if $vstate.isOlder -}}
+    {{- $pageAlertMsg = T "newerVersionAlert" site.Title -}}
+    {{- $pageAlertURL = or site.Params.docs.latestURL site.baseURL -}}
+{{- end -}}
+
+{{/* Main code */}}
+{{- if and (not $args.err) $pageAlertMsg -}}
+    <div id="page-alert" class="alert alert-primary alert-no-decoration fade show d-flex align-items-center small m-0 py-1" data-page-alert-version="{{ $version }}">
+        <a {{ with $pageAlertURL }}href="{{ . }}"{{ end }} class="text-decoration-none flex-grow-1 text-center">{{ $pageAlertMsg }}</a>
+        <button id="page-alert-btn-close" type="button" class="btn-close" data-bs-dismiss="alert" aria-label="{{ T "close" }}"></button>
+    </div>
+{{- end -}}
+
+{{/* Site-wide announcement (data/announcement.yaml); hidden once it has expired */}}
+{{- with hugo.Data.announcement -}}
+    {{- $a := . -}}
+    {{- if and .enabled (or (not .expires) (lt now (time .expires))) -}}
+        {{- $href := .url -}}
+        {{- with .page }}{{ $href = (site.GetPage .).RelPermalink }}{{ end -}}
+        <div id="site-announcement" class="alert alert-success alert-no-decoration rounded-0 mb-0 border-0 py-2 d-flex align-items-center gap-3" role="alert" data-announcement-id="{{ $a.id | default "announcement" }}">
+            <div class="flex-grow-1 text-center">
+                {{- with .label }}<strong>{{ . }}</strong> {{ end }}{{ .text }}
+                {{- with $href }} <a href="{{ . }}" class="alert-link">{{ $a.link_text | default "Learn more" }}</a>{{ end -}}
+            </div>
+            <button type="button" class="btn-close" aria-label="{{ T "close" }}" data-announcement-close></button>
+        </div>
+        {{- /* Remembers the dismissal in this browser until the announcement id changes, and moves the
+               page content down by the height of the banner (the navbar is fixed to the top). */ -}}
+        <script>
+        (function () {
+            var el = document.getElementById('site-announcement');
+            var id = el.getAttribute('data-announcement-id');
+            var key = 'site-announcement-dismissed';
+            var root = document.documentElement;
+            var base = getComputedStyle(root).getPropertyValue('--navbar-offset').trim();
+            function fit() {
+                if (base) root.style.setProperty('--navbar-offset', 'calc(' + base + ' + ' + el.offsetHeight + 'px)');
+            }
+            try { if (localStorage.getItem(key) === id) el.classList.add('d-none'); } catch (e) {}
+            fit();
+            window.addEventListener('resize', fit);
+            el.querySelector('[data-announcement-close]').addEventListener('click', function () {
+                el.classList.add('d-none');
+                try { localStorage.setItem(key, id); } catch (e) {}
+                fit();
+            });
+        })();
+        </script>
+    {{- end -}}
+{{- end -}}

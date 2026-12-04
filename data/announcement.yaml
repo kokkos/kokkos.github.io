@@ -1,0 +1,14 @@
+# Site-wide banner shown above the navigation bar on every page
+# (layouts/_partials/assets/page-alert.html). Set `enabled: false` to take it down.
+# The banner also disappears by itself from the `expires` date on, the next time the
+# site is built.
+enabled: true
+# Change the id for a new announcement, so people who dismissed the previous one see it again
+id: kug-2027-cfs
+expires: 2027-01-18
+label: "Call for Submissions:"
+text: "Kokkos User Group Meeting, Montréal, April 15-16, 2027. Deadline: January 17."
+link_text: "Submit now"
+# Either the path of a page on this site, or an external URL
+page: /community/events/2027-04-14-kokkos-user-group-meeting
+# url: https://example.org
