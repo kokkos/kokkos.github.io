@@ -49,31 +49,44 @@
     {{- if and .enabled (or (not .expires) (lt now (time .expires))) -}}
         {{- $href := .url -}}
         {{- with .page }}{{ $href = (site.GetPage .).RelPermalink }}{{ end -}}
-        <div id="site-announcement" class="alert alert-success alert-no-decoration rounded-0 mb-0 border-0 py-2 d-flex align-items-center gap-3" role="alert" data-announcement-id="{{ $a.id | default "announcement" }}">
+        <div id="site-announcement" class="alert alert-success alert-no-decoration rounded-0 mb-0 border-0 py-2 d-flex align-items-center gap-3" role="alert" data-announcement-id="{{ $a.id | default "announcement" }}"{{ with $a.remember_days }} data-remember-days="{{ . }}"{{ end }}{{ with $a.always_show_last_days }} data-last-days="{{ . }}"{{ end }}{{ with $a.expires }} data-expires="{{ (time .).UnixMilli }}"{{ end }}>
             <div class="flex-grow-1 text-center">
                 {{- with .label }}<strong>{{ . }}</strong> {{ end }}{{ .text }}
                 {{- with $href }} <a href="{{ . }}" class="alert-link">{{ $a.link_text | default "Learn more" }}</a>{{ end -}}
             </div>
             <button type="button" class="btn-close" aria-label="{{ T "close" }}" data-announcement-close></button>
         </div>
-        {{- /* Remembers the dismissal in this browser until the announcement id changes, and moves the
+        {{- /* Remembers the dismissal in this browser (see data/announcement.yaml for when it expires), and moves the
                page content down by the height of the banner (the navbar is fixed to the top). */ -}}
         <script>
         (function () {
             var el = document.getElementById('site-announcement');
             var id = el.getAttribute('data-announcement-id');
             var key = 'site-announcement-dismissed';
+            var DAY = 24 * 60 * 60 * 1000;
+            var rememberDays = parseFloat(el.getAttribute('data-remember-days')) || 0; // 0: until the id changes
+            var lastDays = parseFloat(el.getAttribute('data-last-days')) || 0;
+            var expires = parseFloat(el.getAttribute('data-expires')) || 0;
             var root = document.documentElement;
             var base = getComputedStyle(root).getPropertyValue('--navbar-offset').trim();
             function fit() {
                 if (base) root.style.setProperty('--navbar-offset', 'calc(' + base + ' + ' + el.offsetHeight + 'px)');
             }
-            try { if (localStorage.getItem(key) === id) el.classList.add('d-none'); } catch (e) {}
+            function dismissed() {
+                var saved;
+                try { saved = JSON.parse(localStorage.getItem(key)); } catch (e) { return false; }
+                if (!saved || saved.id !== id) return false;
+                var now = Date.now();
+                if (rememberDays && now - saved.at > rememberDays * DAY) return false;
+                if (lastDays && expires && now > expires - lastDays * DAY) return false;
+                return true;
+            }
+            if (dismissed()) el.classList.add('d-none');
             fit();
             window.addEventListener('resize', fit);
             el.querySelector('[data-announcement-close]').addEventListener('click', function () {
                 el.classList.add('d-none');
-                try { localStorage.setItem(key, id); } catch (e) {}
+                try { localStorage.setItem(key, JSON.stringify({ id: id, at: Date.now() })); } catch (e) {}
                 fit();
             });
         })();
