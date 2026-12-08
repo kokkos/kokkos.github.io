@@ -4,7 +4,6 @@ date: "2026-12-07"
 eventDate: "2026-12-16"
 description: "Kokkos tea-time talk by Xuanzhengbo Ren from the university of Tokyo."
 thumbnail: featured.png
-video: "p-AanHifS9k"
 ---
 
 {{/* Talks start at 3 PM in Paris and last 45 minutes; the offset to the other time zones depends on the date. */}}
