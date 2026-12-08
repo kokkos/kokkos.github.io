@@ -1,0 +1,20 @@
+{{/*
+    Renders the "Watch on YouTube" and "Get the slides" buttons of a tea-time talk, from the
+    "video" (YouTube ID) front matter and the slides.pdf file in its directory. Expects a dict with the "talk" page and
+    the "page" being rendered, which the theme needs to include the icons.
+*/}}
+{{ $page := .page }}
+{{ $links := slice }}
+{{ with .talk.Params.video }}
+    {{ $links = $links | append (dict "title" "Watch on YouTube" "icon" "fab fa-youtube" "href" (printf "https://www.youtube.com/watch?v=%s" .)) }}
+{{ end }}
+{{ with .talk.Resources.Get "slides.pdf" }}
+    {{ $links = $links | append (dict "title" "Get the slides" "icon" "fas fa-file-pdf" "href" .RelPermalink) }}
+{{ end }}
+{{ with $links }}
+<div class="d-flex flex-wrap gap-2 mt-2">
+    {{ range . }}
+        {{ partial "assets/button.html" (dict "page" $page "title" .title "icon" .icon "href" .href "outline" true "button-size" "sm" "spacing" false) }}
+    {{ end }}
+</div>
+{{ end }}

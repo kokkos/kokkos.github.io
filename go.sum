@@ -4,8 +4,8 @@ github.com/airbnb/lottie-web v5.13.0+incompatible h1:plBV5Uq/F1kK0EC61Hr0cBGReI9
 github.com/airbnb/lottie-web v5.13.0+incompatible/go.mod h1:nTss557UK9FGnp8QYlCMO29tjUHwbdAHG/DprbGfHGE=
 github.com/cloudcannon/bookshop/hugo/v3 v3.20.0 h1:cplbvPKQhmRv+1gyaP61+mu5MEVoOGUEVvdoi4hmuYA=
 github.com/cloudcannon/bookshop/hugo/v3 v3.20.0/go.mod h1:s7mIonDhtsLcn10ZKuVXyqd6BDHI8vT1WQhZw8rPfY8=
-github.com/gethinode/hinode/v3 v3.54.7 h1:XXchMtM+r2fs2O4N59d0itLT/beBPbvuNdq5tvsk/gs=
-github.com/gethinode/hinode/v3 v3.54.7/go.mod h1:HLkUFjOpFYFprLamms+bW/lPlruSUf57uVtG+zvQTws=
+github.com/gethinode/hinode/v3 v3.54.18 h1:kaE4Gdyps+LolPwcvVOGMc0Iu9f+V15UdHNy2WW6WGI=
+github.com/gethinode/hinode/v3 v3.54.18/go.mod h1:G/2qwM7cpfLR9R9QeqtgSkm7K40eomMQByUBScgN7ag=
 github.com/gethinode/mod-blocks/v2 v2.17.3 h1:bpjHBe1Si1XAXMIX2oPDSZ5n6mxNzXEHnyUUji0CAnQ=
 github.com/gethinode/mod-blocks/v2 v2.17.3/go.mod h1:8YUfKFM9IHCtQyNm1vMU7xyHIClf+Ah+5+acyV47Uog=
 github.com/gethinode/mod-bootstrap v1.5.2 h1:36aET0IaqrhcEC0IgxdTropPwQWGu7c7PyB8Zv+842g=
@@ -28,8 +28,8 @@ github.com/gethinode/mod-mermaid/v5 v5.1.5 h1:pPuRAR2HCex/xGs4Ukxa/pVcNznYF7lCDa
 github.com/gethinode/mod-mermaid/v5 v5.1.5/go.mod h1:cEoOWNxGgKVQHY8b6SeyQmaygY0XzkU6gZq8VB/1giI=
 github.com/gethinode/mod-simple-datatables/v4 v4.5.1 h1:0+Op4E4huR1LUO+5HbZWYZ4sT66pVp7elwSO3iC1YCw=
 github.com/gethinode/mod-simple-datatables/v4 v4.5.1/go.mod h1:QqUJHnY43MWGhkPrvxLhLz8bnKOLdAF/D9yQc2jlqm4=
-github.com/gethinode/mod-utils/v6 v6.18.4 h1:ORAsRu43l2JOkEu4twCls2SIGBjKwy3z53Vc/WSfUVw=
-github.com/gethinode/mod-utils/v6 v6.18.4/go.mod h1:E5tO9w3VKaidJpu1nI8zAKmh0bddFHOIIQnudAaXQTs=
+github.com/gethinode/mod-utils/v6 v6.19.0 h1:LpTHDqHNrDEVcwwe5BOCje6X03S6a3mqVifAzmM2p9A=
+github.com/gethinode/mod-utils/v6 v6.19.0/go.mod h1:E5tO9w3VKaidJpu1nI8zAKmh0bddFHOIIQnudAaXQTs=
 github.com/nextapps-de/flexsearch v0.0.0-20260529083235-f7ed963096a0 h1:QDKcU3q39lFGzdVwM6kgCGnW3ibbMfYIi0Rwl62iJpo=
 github.com/nextapps-de/flexsearch v0.0.0-20260529083235-f7ed963096a0/go.mod h1:5GdMfPAXzbA2gXBqTjC6l27kioSYzHlqDMh0+wyx7sU=
 github.com/twbs/bootstrap v5.3.9+incompatible h1:POTO16RUeCCSft8198pwj2CRO2SnXLNG6GgHT7DgNyI=
