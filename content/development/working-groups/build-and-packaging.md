@@ -12,10 +12,8 @@ leads:
 - cedric-chevalier
 - jakob-bludau
 participants:
-- christoph-junghans
 - damien-lebrun-grandie
 - daniel-arndt
-- jan-andre-reuter
 - luc-berger-vergiat
 - nic-morales
 - richard-berger
