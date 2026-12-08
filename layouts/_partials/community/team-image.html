@@ -1,0 +1,15 @@
+{{/*
+    Avatar of a team member: the "image" field if set (URL or path under assets/),
+    otherwise the GitHub avatar. Emits nothing if neither is available.
+
+    Usage: {{ partial "community/team-image.html" (dict "person" $person "size" 80) }}
+*/}}
+{{ $p := .person.Params }}
+{{ $img := "" }}
+{{ with $p.image }}
+    {{ if hasPrefix . "http" }}{{ $img = . }}
+    {{ else }}{{ with resources.Get . }}{{ $img = .RelPermalink }}{{ end }}{{ end }}
+{{ else }}
+    {{ with $p.github }}{{ $img = printf "https://github.com/%s.png?size=%d" . (mul $.size 2) }}{{ end }}
+{{ end }}
+{{ if $img }}<img src="{{ $img }}" alt="{{ .person.Title }}" width="{{ .size }}" height="{{ .size }}" loading="lazy" class="{{ .class | default "rounded-circle mb-2" }}" style="object-fit:cover">{{ end }}

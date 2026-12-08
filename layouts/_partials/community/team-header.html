@@ -1,0 +1,33 @@
+{{/*
+    Header of a team member's page: photo, name, institution, location, contact icons,
+    and icons for the working groups and the developer teams they belong to, all from the
+    page's front matter and the working group pages. Used by layouts/team/single.html.
+    Context: the team member page.
+*/}}
+{{ $page := . }}
+{{ $p := $page.Params }}
+<p><a href="{{ (site.GetPage "/about/team").RelPermalink }}">&larr; Back to Team</a></p>
+<div class="d-flex align-items-center gap-4 mb-4">
+    {{ partial "community/team-image.html" (dict "person" $page "size" 120) }}
+    <div>
+        <h1 class="h2 mb-1" id="{{ anchorize $page.Title }}">{{ $page.Title }}</h1>
+        {{ with $p.institution }}<div class="text-muted">{{ . }}</div>{{ end }}
+        {{ with $p.location }}<div class="text-muted small">{{ partial "assets/icon.html" (dict "page" $page "icon" "fas fa-location-dot") }} {{ . }}</div>{{ end }}
+        <div class="d-flex gap-3 fs-4 mt-2">{{ partial "community/team-links.html" (dict "page" $page "person" $page) }}</div>
+        {{ $slug := $page.File.TranslationBaseName }}
+        {{ $wgs := (site.GetPage "/development/working-groups").RegularPages | append (site.GetPage "/development/developer-teams").RegularPages }}
+        {{ $wgs = where $wgs "Params.icon" "ne" nil }}
+        {{ $memberships := slice }}
+        {{ range $wgs.ByTitle }}
+            {{ if in (.Params.leads | default slice) $slug }}{{ $memberships = $memberships | append (dict "wg" . "role" "Lead") }}
+            {{ else if in (.Params.participants | default slice) $slug }}{{ $memberships = $memberships | append (dict "wg" . "role" "Participant") }}{{ end }}
+        {{ end }}
+        {{ if $memberships }}
+        <div class="d-flex gap-3 fs-4 mt-2">
+            {{ range $memberships }}
+            <a href="{{ .wg.RelPermalink }}" class="link-secondary" title="{{ .role }}: {{ .wg.Title }}">{{ partial "assets/icon.html" (dict "page" $page "icon" .wg.Params.icon) }}<span class="visually-hidden">{{ .role }}: {{ .wg.Title }}</span></a>
+            {{ end }}
+        </div>
+        {{ end }}
+    </div>
+</div>

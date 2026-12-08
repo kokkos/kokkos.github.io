@@ -5,8 +5,19 @@ description: |
   Maintains robust build systems and distribution infrastructure to ensure
   seamless installation and portability across diverse HPC platforms.
 icon: fas boxes-packing
+label: Build and Packaging
 sharing: false
 metadata: none
+leads:
+- cedric-chevalier
+- jakob-bludau
+participants:
+- damien-lebrun-grandie
+- daniel-arndt
+- luc-berger-vergiat
+- nic-morales
+- richard-berger
+- thomas-padioleau
 content_blocks:
 - _bookshop_name: hero
   breadcrumb: true
@@ -26,19 +37,7 @@ simplify the user experience and facilitate wider adoption of Kokkos.
 
 Members
 -------
-**Leads:**
-* Cédric Chevalier
-* Jakob Bludau
-
-**Participants**
-* Daniel Arndt
-* Richard Berger
-* Luc Berger-Vergiat
-* Christoph Junghans
-* Damien Lebrun-Grandié
-* Nic Morales
-* Thomas Padioleau
-* Jan Andre Reuter
+{{< roster >}}
 
 Connect
 -------

@@ -8,6 +8,11 @@
   parent = "About"
   weight = 20
 [[main]]
+  name = "Team"
+  pageRef = "/about/team/"
+  parent = "About"
+  weight = 21
+[[main]]
   name = "Overview"
   identifier = "about-overview"
   pageRef = "/about/overview/"
@@ -166,11 +171,6 @@
   parent = "Community"
   weight = 57
 [[main]]
-  name = "Team"
-  pageRef = "/community/team/"
-  parent = "Community"
-  weight = 58
-[[main]]
   name = "Development"
   pageRef = "/development/"
   weight = 6
@@ -180,8 +180,8 @@
   parent = "Development"
   weight = 60
 [[main]]
-  name = "Developer Meetings"
-  pageRef = "/development/developer-meetings/"
+  name = "Developer Teams"
+  pageRef = "/development/developer-teams/"
   parent = "Development"
   weight = 61
 [[main]]
