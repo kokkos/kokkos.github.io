@@ -51,7 +51,7 @@ Advancement of Platform-Independent Delivery of Integrated Software
 
 <div class="d-flex flex-wrap align-items-center gap-4">
 {{< image src="img/ecp-logo.webp" class="sponsors-image-xlarge">}}
-{{< image src="img/SNL-logo-640x256.png" class="sponsors-image-medium">}}
+{{< image src="img/SNL-logo.png" mode="true" class="sponsors-image-xxxlarge">}}
 </div>
 
 &nbsp;
@@ -78,5 +78,9 @@ Research & Development (LDRD)](https://www.sandia.gov/research/ldrd/) program.
 
     .sponsors-image-xlarge {
         width: 25%;
+    }
+
+    .sponsors-image-xxxlarge {
+        width: 35%;
     }
 </style>

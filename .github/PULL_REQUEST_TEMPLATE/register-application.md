@@ -20,7 +20,7 @@
       on your page. Not needed for private/proprietary projects, which set
       `availability: "Restricted"`
 - [ ] I am allowed to list this project, its name and its institution publicly
-      (including any institutional release review). No classified information
+      (including any institutional release review). No sensitive information
       is included
 - [ ] `area` and `libraries` only use values from `data/registry.yaml` (to
       add a value, edit that file in this same pull request)

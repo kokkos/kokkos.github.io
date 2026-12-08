@@ -128,8 +128,9 @@ body:
       description: >
         Comma-separated list of libraries your application builds on top of.
         Allowed values: kokkos-comm, kokkos-fft, kokkos-kernels, kokkos-mdspan,
-        kokkos-remote-spaces, kokkos-tools, eigen, petsc, trilinos. Mention
-        others in the notes field. Shown as badges on your page.
+        kokkos-remote-spaces, kokkos-tools, eigen, petsc, trilinos, or any
+        project already listed in the registry. Mention others in the notes
+        field. Shown as badges on your page.
       placeholder: "kokkos-kernels, kokkos-fft, petsc"
     validations:
       required: false
@@ -152,7 +153,7 @@ body:
     attributes:
       label: Permission
       options:
-        - label: I am allowed to list this project, its name and its institution publicly (for restricted or institutional codes, this includes any required release review). No classified information is included.
+        - label: I am allowed to list this project, its name and its institution publicly (for restricted or institutional codes, this includes any required release review). No sensitive information is included.
           required: true
   - type: textarea
     id: notes

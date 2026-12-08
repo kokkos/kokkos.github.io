@@ -22,6 +22,15 @@ function* walk(dir) {
   }
 }
 
+// Any registered project can be referenced in `libraries`, by its page name (the file name
+// without .md), in addition to the values in data/registry.yaml.
+const REGISTERED = new Set();
+for (const file of walk(ROOT)) {
+  const m = fs.readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (m && /^entryType:/m.test(m[1])) REGISTERED.add(path.basename(file, '.md'));
+}
+const LIBRARIES = [...VOCAB.libraries, ...[...REGISTERED].sort()];
+
 const isBlank = (v) => v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && v.length === 0);
 const strict = new Set(process.argv.slice(2).map((f) => path.resolve(f)));
 const errors = [];
@@ -46,10 +55,10 @@ for (const file of walk(ROOT)) {
   if (!isBlank(fm.status) && !VOCAB.statuses.includes(fm.status)) err(`status "${fm.status}" is not in data/registry.yaml (allowed: ${VOCAB.statuses.join(', ')})`);
   if (!isBlank(fm.lastVerified) && !/^\d{4}-\d{2}-\d{2}$/.test(String(fm.lastVerified instanceof Date ? fm.lastVerified.toISOString().slice(0, 10) : fm.lastVerified))) err('lastVerified must be a date like 2026-11-08');
   if (!isBlank(fm.institution) && !Array.isArray(fm.institution)) err('institution must be a list, e.g. ["Sandia", "NREL"]');
-  for (const [k, allowed] of [['area', VOCAB.areas], ['libraries', VOCAB.libraries]]) {
+  for (const [k, allowed] of [['area', VOCAB.areas], ['libraries', LIBRARIES]]) {
     if (isBlank(fm[k])) continue;
     if (!Array.isArray(fm[k])) { err(`${k} must be a list of values from data/registry.yaml`); continue; }
-    for (const v of fm[k]) if (!allowed.includes(v)) err(`${k} "${v}" is not in data/registry.yaml (allowed: ${allowed.join(', ')})`);
+    for (const v of fm[k]) if (!allowed.includes(v)) err(`${k} "${v}" is not in data/registry.yaml${k === 'libraries' ? ' and is not a registered project (use the name of its page in content/community/applications/)' : ''} (allowed: ${k === 'libraries' ? VOCAB.libraries.join(', ') + ', or any registered project' : allowed.join(', ')})`);
   }
   if (!isBlank(fm.availability) && !VOCAB.availabilities.includes(fm.availability)) err(`availability "${fm.availability}" is not in data/registry.yaml (allowed: ${VOCAB.availabilities.join(', ')})`);
   if (fm.noLinks !== undefined && typeof fm.noLinks !== 'boolean') err('noLinks must be true or false');
