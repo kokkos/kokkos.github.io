@@ -12,7 +12,7 @@ thumbnail: featured.png
 {{ range slice (slice "Pacific" "America/Los_Angeles") (slice "Eastern" "America/New_York") (slice "Paris" "Europe/Paris") (slice "Tokyo" "Asia/Tokyo") }}
     {{ $times = $times | append (printf "%s %s" (($date | time.In (index . 1)).Format "3 PM") (index . 0)) }}
 {{ end }}
-{{ $converter := printf "https://www.worldtimebuddy.com/?qm=1&lid=2988507,8,5,1850147&h=2988507&date=%s&sln=16-16.75" ($date.Format "2006-01-02") }}
+{{ $converter := printf "https://www.worldtimebuddy.com/?qm=1&lid=2988507,8,5,1850147&h=2988507&date=%s&sln=15-15.75" ($date.Format "2006-01-02") }}
 <p>
     {{ $date.Format "Monday, January 2, 2006" }}, <a href="{{ $converter }}" target="_blank" rel="noopener noreferrer">{{ delimit $times ", " }}</a>.
     {{ if ge ($date.Format "2006-01-02") (now.Format "2006-01-02") }}
