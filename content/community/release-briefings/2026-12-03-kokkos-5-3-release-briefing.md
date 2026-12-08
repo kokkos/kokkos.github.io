@@ -2,19 +2,23 @@
 title: "Kokkos 5.3 Release Briefing"
 date: "2026-11-04"
 eventDate: "2026-12-03"
-description: Join the Kokkos team online on December 3rd for updates on the Kokkos community and the changes in Kokkos Core, Kokkos Kernels and Kokkos Tools 5.3.
+description: Slides and recording from the Kokkos 5.3 Release Briefing, held on December 3rd, 2026.
 ---
 
-The Kokkos Team is inviting you to the **Kokkos 5.3 release briefing**.
-The briefing will be held online on **December 3rd, 2026** and will cover
-updates on the Kokkos community and changes in Kokkos Core, Kokkos Kernels and
-Kokkos Tools since 5.2.
+The Kokkos team held the **Kokkos 5.3 release briefing** online on
+**December 3rd, 2026**, covering updates on the Kokkos community and changes in
+Kokkos Core, Kokkos Kernels and Kokkos Tools since 5.2.
 
-- **When:** December 3rd, 2026, 90 minutes
-  - 9 AM MST
-  - 11 AM EST
-  - 5 PM CET
-- **Where:** online. [Register](https://zoom-lfx.platform.linuxfoundation.org/meeting/97696786086?password=5ec25f0c-51b8-4757-bc28-d84e19483c1f) to receive a calendar invite with the meeting details.  (Click "Need an invite?".)
+## Recording
+
+{{< video provider="youtube" media-id="Y10Snh5FYOo" title="Kokkos 5.3 Release Briefing" >}}
+
+## Slides
+
+{{< button-group aria-label="Slides" >}}
+  {{< button href="https://raw.githubusercontent.com/kokkos/development/2ef9df27dc1920b96cd08cb4e5957aa6f9c0b6c9/release-53.pdf" icon="fas fa-file-pdf" outline="true" >}}Download Kokkos Core slides{{< /button >}}
+  {{< button href="https://raw.githubusercontent.com/kokkos/development/2ef9df27dc1920b96cd08cb4e5957aa6f9c0b6c9/kk-release-53.pdf" icon="fas fa-file-pdf" outline="true" >}}Download Kokkos Kernels slides{{< /button >}}
+{{< /button-group >}}
 
 ## Agenda
 
@@ -82,7 +86,3 @@ The full changelogs are available for
   Core, including `Kokkos::single` and the NextSilicon backend.
 - `Kokkos::single` support in the kernel-filter, kokkos-sampler, kernel-logger
   and simple-kernel-timer tools.
-
-## Slides and recording
-
-Slides and a recording will be posted on this page after the briefing.
