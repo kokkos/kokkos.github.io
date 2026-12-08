@@ -1,16 +1,19 @@
 {{/*
     Renders the date, links and recording of the tea-time talk it's called from, from its
-    "eventDate" and "video" (YouTube ID, optional) front matter and its slides.pdf (optional).
+    "eventDate", "startTime" (Paris time as "HH:MM", optional, default "16:00") and "video"
+    (YouTube ID, optional) front matter and its slides.pdf (optional).
 
     Usage: {{< tea-time-details >}}
 */}}
-{{/* Talks start at 4 PM in Paris and last 45 minutes; the offset to the other time zones depends on the date. */}}
-{{ $date := time.AsTime (printf "%sT16:00:00" .Page.Params.eventDate) "Europe/Paris" }}
+{{/* Talks start at 4 PM in Paris unless "startTime" says otherwise, and last 45 minutes; the offset to the other time zones depends on the date. */}}
+{{ $startTime := .Page.Params.startTime | default "16:00" }}
+{{ $date := time.AsTime (printf "%sT%s:00" .Page.Params.eventDate $startTime) "Europe/Paris" }}
+{{ $startHour := add (float $date.Hour) (div (float $date.Minute) 60) }}
 {{ $times := slice }}
 {{ range slice (slice "Pacific" "America/Los_Angeles") (slice "Eastern" "America/New_York") (slice "Paris" "Europe/Paris") (slice "Tokyo" "Asia/Tokyo") }}
     {{ $times = $times | append (printf "%s %s" (($date | time.In (index . 1)).Format "3 PM") (index . 0)) }}
 {{ end }}
-{{ $converter := printf "https://www.worldtimebuddy.com/?qm=1&lid=2988507,8,5,1850147&h=2988507&date=%s&sln=16-16.75" ($date.Format "2006-01-02") }}
+{{ $converter := printf "https://www.worldtimebuddy.com/?qm=1&lid=2988507,8,5,1850147&h=2988507&date=%s&sln=%g-%g" ($date.Format "2006-01-02") $startHour (add $startHour 0.75) }}
 <p>
     {{ $date.Format "Monday, January 2, 2006" }}, <a href="{{ $converter }}" target="_blank" rel="noopener noreferrer">{{ delimit $times ", " }}</a>.
     {{ if ge ($date.Format "2006-01-02") (now.Format "2006-01-02") }}
