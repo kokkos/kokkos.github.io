@@ -7,9 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const YAML = require('yaml');
 
-const DATA = path.join(__dirname, '..', 'data');
 const DIR = path.join(__dirname, '..', 'content', 'about', 'team');
-const GROUPS = YAML.parse(fs.readFileSync(path.join(DATA, 'team_groups.yaml'), 'utf8')).groups.map((g) => g.id);
 const REQUIRED = ['title', 'github', 'slack'];
 
 const isBlank = (v) => v == null || (typeof v === 'string' && !v.trim()) || (Array.isArray(v) && v.length === 0);
@@ -74,12 +72,6 @@ for (const name of fs.readdirSync(DIR).filter((f) => f.endsWith('.md') && !f.sta
   if (!isBlank(p.website) && !/^https?:\/\//.test(p.website)) err('website must be an http(s) URL');
   if (!isBlank(p.email) && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)) err(`email "${p.email}" is not valid`);
   if (!isBlank(p.image) && typeof p.image !== 'string') err('image must be a URL or a path under assets/');
-  for (const k of ['teams', 'leads']) {
-    if (isBlank(p[k])) continue;
-    if (!Array.isArray(p[k])) { err(`${k} must be a list`); continue; }
-    for (const g of p[k]) if (!GROUPS.includes(g)) err(`${k} "${g}" is not in data/team_groups.yaml (allowed: ${GROUPS.join(', ')})`);
-  }
-  if (Array.isArray(p.leads) && Array.isArray(p.teams)) for (const g of p.leads) if (!p.teams.includes(g)) err(`leads "${g}" must also be listed in teams`);
 }
 
 // Working group and developer team pages list their members by team page slug.

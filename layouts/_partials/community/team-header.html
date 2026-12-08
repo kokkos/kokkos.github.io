@@ -1,6 +1,6 @@
 {{/*
     Header of a team member's page: photo, name, institution, location, contact icons,
-    and icons for the leadership team, the working groups and the developer teams they belong to, all from the
+    and icons for the working groups and the developer teams they belong to, all from the
     page's front matter and the working group pages. Used by layouts/team/single.html.
     Context: the team member page.
 */}}
@@ -22,10 +22,8 @@
             {{ if in (.Params.leads | default slice) $slug }}{{ $memberships = $memberships | append (dict "wg" . "role" "Lead") }}
             {{ else if in (.Params.participants | default slice) $slug }}{{ $memberships = $memberships | append (dict "wg" . "role" "Participant") }}{{ end }}
         {{ end }}
-        {{ $leadership := in ($p.teams | default slice) "leadership" }}
-        {{ if or $leadership $memberships }}
+        {{ if $memberships }}
         <div class="d-flex gap-3 fs-4 mt-2">
-            {{ if $leadership }}<a href="{{ (site.GetPage "/about/leadership").RelPermalink }}" class="link-secondary" title="Leadership Team">{{ partial "assets/icon.html" (dict "page" $page "icon" "fas fa-user-tie") }}<span class="visually-hidden">Leadership Team</span></a>{{ end }}
             {{ range $memberships }}
             <a href="{{ .wg.RelPermalink }}" class="link-secondary" title="{{ .role }}: {{ .wg.Title }}">{{ partial "assets/icon.html" (dict "page" $page "icon" .wg.Params.icon) }}<span class="visually-hidden">{{ .role }}: {{ .wg.Title }}</span></a>
             {{ end }}
