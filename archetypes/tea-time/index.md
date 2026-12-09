@@ -2,6 +2,7 @@
 title: "Title of the talk"
 date: {{ .Date }}
 eventDate: "YYYY-MM-DD"
+# startTime: "16:00"  # Paris time as "HH:MM", if the talk does not start at 4 PM
 description: "Kokkos tea-time talk by NAME from AFFILIATION."
 # thumbnail: featured.jpg  # in this directory, defaults to the tea-time image
 # video: ""  # YouTube ID of the recording
