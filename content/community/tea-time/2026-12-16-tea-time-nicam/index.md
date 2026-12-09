@@ -1,5 +1,5 @@
 ---
-title: "December tea-time: Porting NICAM from Fortran to C++/Kokkos with AI Coding Agents: Practice and Experience"
+title: "Porting NICAM from Fortran to C++/Kokkos with AI Coding Agents: Practice and Experience"
 date: "2026-12-07"
 eventDate: "2026-12-16"
 startTime: "15:00"
