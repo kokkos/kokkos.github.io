@@ -38,7 +38,6 @@ participants:
 - rahulkumar-gayatri
 - romin-tomasetti
 - seyong-lee
-- thomas-padioleau
 - trevis-morvany
 - yuuichi-asahi
 content_blocks:
