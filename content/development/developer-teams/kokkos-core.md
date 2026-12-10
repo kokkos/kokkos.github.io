@@ -22,6 +22,7 @@ participants:
 - conrad-clevenger
 - daniel-arndt
 - donghun-lee
+- evan-weinberg
 - hariprasad-kannan
 - jakob-bludau
 - jan-ciesko
