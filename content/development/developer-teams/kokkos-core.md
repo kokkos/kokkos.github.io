@@ -33,6 +33,7 @@ participants:
 - nic-morales
 - nigel-tan
 - patrick-diehl
+- patrick-fasano
 - paul-gannay
 - prateek-chawla
 - rahulkumar-gayatri
