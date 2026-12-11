@@ -28,6 +28,7 @@ participants:
 - jan-ciesko
 - jean-francois-david
 - maarten-arnst
+- mark-hoemmen
 - mikael-simberg
 - nathan-ellingwood
 - nevin-liber
