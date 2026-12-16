@@ -15,6 +15,7 @@ leads:
 - damien-lebrun-grandie
 participants:
 - adrien-taberner
+- alexander-holas
 - andrew-reisner
 - bruno-turcksin
 - carl-pearson
