@@ -105,6 +105,12 @@ running text, write "Kokkos".
 
 ### Using the logos
 
+We want you to use the logo to highlight your use of Kokkos or when you talk
+about contributions to Kokkos. Slides, posters, papers, websites and project
+documentation are all good places for it.
+
+To keep the logo recognizable:
+
 - Leave clear space around the logo, and keep it large enough to read.
 - Scale it proportionally. Don't stretch, crop, rotate or recolor it, and don't
   add effects.
