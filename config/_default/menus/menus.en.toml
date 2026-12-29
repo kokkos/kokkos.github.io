@@ -24,8 +24,8 @@
   parent = "About"
   weight = 40
 [[main]]
-  name = "Logos"
-  pageRef = "/about/logos/"
+  name = "Branding"
+  pageRef = "/about/branding/"
   parent = "About"
   weight = 50
 [[main]]
